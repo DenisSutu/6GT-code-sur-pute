@@ -1,0 +1,62 @@
+
+
+from datetime import datetime
+
+def prod_list_voiture():
+    """Lecture du fichier contenant les informations et production d'une liste ou chaque élément est un dict contenant les informations d'un véhicule"""
+    list_voitures=[]
+    with open('./voitures_location.tsv', 'r', encoding='utf8') as f:
+       for ligne in f:
+           dict_datas={}
+           datas=ligne.strip().split('\t')
+           dict_datas['id']=int(datas[0])
+           dict_datas['moteur']=datas[1].lower
+           dict_datas['kilometrage']=int(datas[2])
+           dict_datas['marque']=datas[3]
+           dict_datas['places']=int(datas[4])
+           dict_datas['annee']=int(datas[5])
+           list_voitures.append(dict_datas)
+    return list_voitures
+
+def sport_cars():
+    """Crée une liste des voitures sportive, cad les voitures de plus de 2 ou 4 places et fonctionnant à l'essence"""
+    list_sport_cars=[]
+    now=datetime.now()
+    current_year=now.year
+    for voiture in list_voitures :
+        age=current_year-voiture["annee"]
+        if (voiture['places']<5) & (voiture['moteur']=='essence') :
+            list_sport_cars.append(voiture['id'])
+    return list_sport_cars
+           
+def print_list_cars(list_selected_cars,list_name):
+    print("Voici la liste des voitures {list_name}:")
+    for car in list_selected_cars:
+        print(car)
+
+def menu():
+    print("Pour fficher les véhicules trop anciens tapez 1")
+    print("Pour afficher une liste des véhicules par type de carburant tapez 2")
+    print("Pour afficher une liste des voitures de sport tapez 3")
+    print("Pour enregistrer un nouveau véhicule tapez 4")
+    print("Pour supprimer un véhicule de la liste tapez 5")
+    print("Pour enregistrer la liste dans un fichier tapez 6")
+    choix=input("Votre choix : ")
+    choix=int(choix)
+   
+    while choix not in[1,2,3,4,5,6]:
+        print("veuillez choisir un nombre entre 1 et 6.")
+        choix=input("Votre choix :  ")
+        choix=int(choix)
+   
+    if choix==1:
+        list_old_cars=old_cars()
+        print_list_cars(list_old_cars,"trop vielles")
+   
+    elif choix==3:
+         list_sport_cars=sport_cars()
+         print_list_cars(list_sport_cars,"sportives")
+   
+if __name__=="__main__":
+    list_voitures=prod_list_voiture()
+    menu()
